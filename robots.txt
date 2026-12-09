@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://allahyanifahim10-spec.github.io/-allahyanifahim10-spec.github.io-/sitemap.xml
