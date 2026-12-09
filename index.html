@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة الحروف — فهيم آل لهياني</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #0d0d0f; color: #f2ead8;
+    min-height: 100vh; padding: 20px 14px 40px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { text-align: center; color: #d4af37; font-size: 28px; margin: 10px 0 4px; }
+  .sub { text-align: center; color: #b8ab8a; font-size: 14px; margin-bottom: 18px; }
+  .card {
+    background: #17171b; border: 1px solid #3a3220;
+    border-radius: 14px; padding: 16px; margin-bottom: 14px;
+  }
+  label { display: block; color: #d4af37; font-size: 15px; margin-bottom: 8px; }
+  textarea {
+    width: 100%; min-height: 84px; background: #0d0d0f;
+    border: 1px solid #4a4028; border-radius: 10px; color: #fff;
+    font-size: 20px; padding: 12px; resize: vertical; font-family: inherit;
+  }
+  textarea:focus { outline: none; border-color: #d4af37; }
+  .sysname { color: #d4af37; font-size: 16.5px; margin-bottom: 10px; font-weight: bold; }
+  .bigrow { display: flex; gap: 10px; }
+  .bigbox {
+    flex: 1; background: #0d0d0f; border: 1px solid #3a3220;
+    border-radius: 12px; text-align: center; padding: 12px 6px;
+  }
+  .bigbox .num { font-size: 32px; color: #d4af37; font-weight: bold; line-height: 1.1; }
+  .bigbox .lbl { font-size: 12.5px; color: #b8ab8a; margin-top: 4px; }
+  .elem { margin: 10px 0; }
+  .elem .erow { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 4px; }
+  .bar { height: 10px; background: #26262c; border-radius: 6px; overflow: hidden; }
+  .bar > div { height: 100%; border-radius: 6px; transition: width .25s; }
+  .fire { background: #e0562d; } .air { background: #57b6c9; }
+  .water { background: #3d7bd6; } .earth { background: #a9803e; }
+  .digits { line-height: 2.1; font-size: 14.5px; }
+  .letters { line-height: 2.1; font-size: 15px; word-wrap: break-word; }
+  .chip {
+    display: inline-block; background: #26262c; border: 1px solid #3a3220;
+    border-radius: 8px; padding: 1px 8px; margin: 2px; color: #f2ead8;
+  }
+  .chip b { color: #d4af37; }
+  .chip.lat b { color: #57b6c9; }
+  .foot { text-align: center; color: #8a7f63; font-size: 12.5px; margin-top: 18px; line-height: 1.9; }
+  .empty { color: #8a7f63; text-align: center; font-size: 15px; padding: 8px 0; }
+  .btn {
+    display: block; width: 100%; padding: 13px;
+    background: #d4af37; color: #141005; border: none; border-radius: 10px;
+    font-size: 17px; font-weight: bold; cursor: pointer; font-family: inherit;
+  }
+  .btn:active { background: #b8942a; }
+  .pickrow { display: flex; flex-direction: column; gap: 8px; }
+  .pick {
+    background: #26262c; color: #f2ead8; border: 1px solid #4a4028;
+    border-radius: 10px; padding: 11px 12px; font-size: 16px;
+    cursor: pointer; text-align: right; font-family: inherit; line-height: 1.7;
+  }
+  .pick:active { border-color: #d4af37; }
+  .pick small { color: #b8ab8a; display: block; font-size: 12.5px; }
+  .msg { text-align: center; color: #7dc98a; font-size: 14.5px; min-height: 20px; margin-top: 8px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>حاسبة الحروف</h1>
+  <div class="sub">العربية بحساب الجُمّل الأبجدي — والإنجليزية والفرنسية بالنظام الفيثاغوري<br>الطريقة الموثقة عند فهيم آل لهياني</div>
+
+  <div class="card">
+    <label>مختارات فهيم — اضغط أي سطر ليُحسب فورًا:</label>
+    <div class="pickrow">
+      <button class="pick" data-text="بذرة العقل في الفؤاد تنير وسماء الشعور فكر كبير">بذرةُ العقلِ في الفؤادِ تنيرُ... وسماءُ الشعورِ فكرٌ كبيرُ<small>من شعر فهيم آل لهياني</small></button>
+      <button class="pick" data-text="المعاناة نعمة والمعاناة هي الحافز للنجاح">المعاناة نعمة، والمعاناة هي الحافز للنجاح<small>حكمة فهيم آل لهياني</small></button>
+      <button class="pick" data-text="الصدق مفتاح المعجزة">الصدق مفتاح المعجزة<small>حكمة فهيم آل لهياني</small></button>
+      <button class="pick" data-text="KAR">KAR<small>بالنظام الفيثاغوري — للتجربة</small></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <label for="inp">اكتب الاسم أو العبارة أو بيت الشعر — بأي لغة من الثلاث:</label>
+    <textarea id="inp" placeholder="مثال: فهيم اللهياني — أو Fahim — أو Poésie"></textarea>
+  </div>
+
+  <div class="card hidden" id="arCard">
+    <div class="sysname">النظام الأبجدي — العربية</div>
+    <div class="bigrow">
+      <div class="bigbox"><div class="num" id="arTotal">٠</div><div class="lbl">المجموع الأبجدي</div></div>
+      <div class="bigbox"><div class="num" id="arRuh">٠</div><div class="lbl">روح العدد</div></div>
+      <div class="bigbox"><div class="num" id="arCount">٠</div><div class="lbl">عدد الحروف</div></div>
+    </div>
+    <div style="height:12px"></div>
+    <label>توزيع العناصر الأربعة</label>
+    <div id="elems"></div>
+  </div>
+
+  <div class="card hidden" id="latCard">
+    <div class="sysname">النظام الفيثاغوري — الإنجليزية والفرنسية</div>
+    <div class="bigrow">
+      <div class="bigbox"><div class="num" id="latTotal">٠</div><div class="lbl">المجموع</div></div>
+      <div class="bigbox"><div class="num" id="latRuh">٠</div><div class="lbl">روح العدد</div></div>
+      <div class="bigbox"><div class="num" id="latCount">٠</div><div class="lbl">عدد الحروف</div></div>
+    </div>
+    <div style="height:12px"></div>
+    <label>توزيع الأرقام ١–٩</label>
+    <div class="digits" id="digits"></div>
+  </div>
+
+  <div class="card" id="noneCard">
+    <div class="empty">اكتب نصًا بالعربية أو الإنجليزية أو الفرنسية لتظهر نتيجته هنا</div>
+  </div>
+
+  <div class="card">
+    <label>تفصيل الحروف</label>
+    <div class="letters" id="letters"><div class="empty">تظهر هنا حروف النص وقيمة كل حرف</div></div>
+  </div>
+
+  <div class="card">
+    <button class="btn" id="shareBtn">نسخ ومشاركة النتيجة</button>
+    <div class="msg" id="shareMsg"></div>
+  </div>
+
+  <div class="foot">
+    تعمل هذه الصفحة دون إنترنت ولا تتصل بأي خادم ولا تقرأ أي ملف.<br>
+    إعداد: القسم التقني — KAR
+  </div>
+</div>
+
+<script>
+var ABJAD = {
+  'ا':1,'ب':2,'ج':3,'د':4,'ه':5,'و':6,'ز':7,'ح':8,'ط':9,'ي':10,
+  'ك':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,
+  'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000
+};
+var ELEMENTS = [
+  ['نار','fire','اهطمفسذ'],
+  ['هواء','air','بوينضتظ'],
+  ['ماء','water','جزكصقثغ'],
+  ['تراب','earth','دحلعرخش']
+];
+var NORM_AR = {'أ':'ا','إ':'ا','آ':'ا','ة':'ه','ى':'ي','ؤ':'و','ئ':'ي'};
+
+/* النظام الفيثاغوري: دورة ١-٩ على الأبجدية اللاتينية */
+var PYTH = {};
+(function(){
+  var letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for (var i=0;i<letters.length;i++) PYTH[letters[i]] = (i % 9) + 1;
+})();
+/* توحيد الحروف الفرنسية المعلَّمة إلى أصلها اللاتيني */
+var NORM_LAT = {
+  'À':'A','Â':'A','Ä':'A','É':'E','È':'E','Ê':'E','Ë':'E',
+  'Î':'I','Ï':'I','Ô':'O','Ö':'O','Ù':'U','Û':'U','Ü':'U',
+  'Ç':'C','Ÿ':'Y'
+};
+
+function elementOf(ch){
+  for (var i=0;i<ELEMENTS.length;i++){
+    if (ELEMENTS[i][2].indexOf(ch) !== -1) return ELEMENTS[i][0];
+  }
+  return null;
+}
+function ruh(n){
+  while (n > 9){ var s=0, t=String(n); for (var i=0;i<t.length;i++) s += parseInt(t[i],10); n = s; }
+  return n;
+}
+function arNum(n){
+  return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[parseInt(d,10)]; });
+}
+
+function analyze(text){
+  var ar = {total:0, count:0, counts:{'نار':0,'هواء':0,'ماء':0,'تراب':0}};
+  var lat = {total:0, count:0, digits:{1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0}};
+  var parts = [];
+  for (var i=0;i<text.length;i++){
+    var ch = text[i];
+    var baseAr = NORM_AR[ch] || ch;
+    if (ABJAD.hasOwnProperty(baseAr)){
+      ar.total += ABJAD[baseAr];
+      ar.counts[elementOf(baseAr)]++;
+      ar.count++;
+      parts.push({ch: ch, val: ABJAD[baseAr], sys: 'ar'});
+      continue;
+    }
+    var up = ch.toUpperCase();
+    var baseLat = NORM_LAT[up] || up;
+    if (PYTH.hasOwnProperty(baseLat)){
+      lat.total += PYTH[baseLat];
+      lat.digits[PYTH[baseLat]]++;
+      lat.count++;
+      parts.push({ch: ch, val: PYTH[baseLat], sys: 'lat'});
+    }
+  }
+  ar.ruh = ar.total ? ruh(ar.total) : 0;
+  lat.ruh = lat.total ? ruh(lat.total) : 0;
+  return {ar: ar, lat: lat, parts: parts};
+}
+
+function shareText(){
+  var text = document.getElementById('inp').value.trim();
+  var r = analyze(text);
+  if (!text || (!r.ar.count && !r.lat.count)) return '';
+  var out = '«' + text + '»\n';
+  if (r.ar.count){
+    var e = r.ar.counts;
+    out += 'الأبجدي: المجموع ' + r.ar.total + ' — الروح ' + r.ar.ruh + ' — الحروف ' + r.ar.count + '\n' +
+           'العناصر: نار ' + e['نار'] + '، هواء ' + e['هواء'] + '، ماء ' + e['ماء'] + '، تراب ' + e['تراب'] + '\n';
+  }
+  if (r.lat.count){
+    out += 'الفيثاغوري: المجموع ' + r.lat.total + ' — الروح ' + r.lat.ruh + ' — الحروف ' + r.lat.count + '\n';
+  }
+  out += '— فهيم آل لهياني\nحاسبة الحروف | KAR';
+  return out;
+}
+
+function render(){
+  var text = document.getElementById('inp').value;
+  var r = analyze(text);
+  var hasAr = r.ar.count > 0, hasLat = r.lat.count > 0;
+  document.getElementById('arCard').className = 'card' + (hasAr ? '' : ' hidden');
+  document.getElementById('latCard').className = 'card' + (hasLat ? '' : ' hidden');
+  document.getElementById('noneCard').className = 'card' + ((hasAr || hasLat) ? ' hidden' : '');
+  if (hasAr){
+    document.getElementById('arTotal').textContent = arNum(r.ar.total);
+    document.getElementById('arRuh').textContent = arNum(r.ar.ruh);
+    document.getElementById('arCount').textContent = arNum(r.ar.count);
+    var html = '';
+    for (var i=0;i<ELEMENTS.length;i++){
+      var name = ELEMENTS[i][0], cls = ELEMENTS[i][1], c = r.ar.counts[name];
+      var pct = r.ar.count ? Math.round(c / r.ar.count * 100) : 0;
+      html += '<div class="elem"><div class="erow"><span>' + name + '</span><span>' +
+              arNum(c) + ' حروف (' + arNum(pct) + '٪)</span></div>' +
+              '<div class="bar"><div class="' + cls + '" style="width:' + pct + '%"></div></div></div>';
+    }
+    document.getElementById('elems').innerHTML = html;
+  }
+  if (hasLat){
+    document.getElementById('latTotal').textContent = arNum(r.lat.total);
+    document.getElementById('latRuh').textContent = arNum(r.lat.ruh);
+    document.getElementById('latCount').textContent = arNum(r.lat.count);
+    var d = '';
+    for (var n=1;n<=9;n++){
+      if (r.lat.digits[n]) d += '<span class="chip lat">الرقم ' + arNum(n) + ' <b>' + arNum(r.lat.digits[n]) + '</b></span>';
+    }
+    document.getElementById('digits').innerHTML = d || '<div class="empty">—</div>';
+  }
+  var box = document.getElementById('letters');
+  if (!r.parts.length){
+    box.innerHTML = '<div class="empty">تظهر هنا حروف النص وقيمة كل حرف</div>';
+  } else {
+    var s = '';
+    for (var j=0;j<r.parts.length;j++){
+      s += '<span class="chip' + (r.parts[j].sys === 'lat' ? ' lat' : '') + '">' +
+           r.parts[j].ch + ' <b>' + arNum(r.parts[j].val) + '</b></span>';
+    }
+    box.innerHTML = s;
+  }
+}
+document.getElementById('inp').addEventListener('input', render);
+
+var picks = document.querySelectorAll('.pick');
+for (var p=0;p<picks.length;p++){
+  picks[p].addEventListener('click', function(){
+    document.getElementById('inp').value = this.getAttribute('data-text');
+    render();
+  });
+}
+
+document.getElementById('shareBtn').addEventListener('click', function(){
+  var msg = document.getElementById('shareMsg');
+  var t = shareText();
+  if (!t){ msg.textContent = 'اكتب نصًا أولًا ليُنسخ مع نتيجته'; return; }
+  function done(){ msg.textContent = 'تم النسخ — الصقه أين تشاء ✓'; }
+  if (navigator.share){
+    navigator.share({text: t}).then(function(){ msg.textContent = 'تمت المشاركة ✓'; })
+    .catch(function(){ fallbackCopy(t, done, msg); });
+  } else {
+    fallbackCopy(t, done, msg);
+  }
+});
+function fallbackCopy(t, done, msg){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done).catch(function(){ legacyCopy(t, done, msg); });
+  } else { legacyCopy(t, done, msg); }
+}
+function legacyCopy(t, done, msg){
+  var ta = document.createElement('textarea');
+  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); }
+  catch(e){ msg.textContent = 'تعذر النسخ التلقائي على هذا الجهاز'; }
+  document.body.removeChild(ta);
+}
+render();
+</script>
+</body>
+</html>
