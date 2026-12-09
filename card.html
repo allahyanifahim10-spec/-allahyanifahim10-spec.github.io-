@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطاقة KAR الرقمية — متوفرة في جميع أنحاء العالم | KAR Digital Card</title>
+<meta name="description" content="بطاقة هدية KAR الرقمية — مِلاك الأحرف الذهبية. متوفرة في جميع أنحاء العالم. KAR Digital Gift Card — available worldwide.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(1200px 800px at 50% -10%, #2a2410 0%, #0d0d0f 55%); color: #f5f0e1; font-family: "Segoe UI", Tahoma, Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 30px 16px 50px; }
+  .langs { display: flex; gap: 10px; margin-bottom: 24px; }
+  .langs button { background: rgba(255,255,255,.06); color: #f5f0e1; border: 1px solid rgba(212,175,55,.55); padding: 9px 20px; border-radius: 999px; font-size: 16px; cursor: pointer; backdrop-filter: blur(6px); }
+  .langs button.on { background: #d4af37; color: #0d0d0f; font-weight: bold; }
+  .card { width: 100%; max-width: 560px; border-radius: 22px; padding: 30px 26px; text-align: center;
+    background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+    border: 1px solid rgba(212,175,55,.65); box-shadow: 0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18); backdrop-filter: blur(10px); }
+  .t1 { color: #d4af37; font-size: 40px; font-weight: bold; }
+  .t2 { font-size: 20px; margin-top: 6px; }
+  .val { color: #d4af37; font-size: 64px; font-weight: bold; margin: 14px 0 2px; }
+  .world { display: inline-block; margin-top: 10px; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(212,175,55,.65); color: #ffe9a8; font-size: 15px; background: rgba(212,175,55,.10); }
+  .qr { margin-top: 20px; }
+  .ser { margin-top: 14px; color: #cfc7ae; font-size: 14px; letter-spacing: 1px; }
+  .name { margin-top: 6px; color: #d4af37; font-size: 19px; font-weight: bold; }
+  .note { margin-top: 14px; color: #8f887a; font-size: 12.5px; line-height: 1.7; }
+  footer { margin-top: 26px; color: #8f887a; font-size: 13px; text-align: center; line-height: 1.8; }
+</style>
+</head>
+<body>
+  <div class="langs">
+    <button id="b-ar" class="on" onclick="setLang('ar')">العربية</button>
+    <button id="b-en" onclick="setLang('en')">English</button>
+    <button id="b-fr" onclick="setLang('fr')">Français</button>
+  </div>
+
+  <div class="card">
+    <div class="t1" id="title">بطاقة هدية</div>
+    <div class="t2" id="brand">مِلاك الأحرف الذهبية</div>
+    <div class="val">$50</div>
+    <div style="letter-spacing:3px;font-weight:bold;">KAR GIFT CARD</div>
+    <div><span class="world" id="world">متوفرة في جميع أنحاء العالم</span></div>
+    <div class="qr"></div>
+    <div class="ser" id="ser">الرقم التسلسلي</div>
+    <div class="ser" style="margin-top:2px;">KAR-GIFT-0001</div>
+    <div class="name" id="holder">فهيم آل لهياني</div>
+    <div class="note" id="note">بطاقة رقمية من KAR — تُفعَّل رسميًا عند الإطلاق.</div>
+  </div>
+
+  <footer>© فهيم آل لهياني — KAR<br>كبرياء أمجاد روائع التصميم</footer>
+
+<script>
+  var T = {
+    ar: { title: "بطاقة هدية", brand: "مِلاك الأحرف الذهبية", world: "متوفرة في جميع أنحاء العالم", ser: "الرقم التسلسلي", holder: "فهيم آل لهياني", note: "بطاقة رقمية من KAR — تُفعَّل رسميًا عند الإطلاق.", dir: "rtl" },
+    en: { title: "Gift Card", brand: "Angel of the Golden Letters", world: "Available worldwide", ser: "Serial Number", holder: "Fahim Allahyani", note: "A digital card by KAR — officially activated at launch.", dir: "ltr" },
+    fr: { title: "Carte Cadeau", brand: "Ange des Lettres Dorées", world: "Disponible partout dans le monde", ser: "Numéro de série", holder: "Fahim Allahyani", note: "Une carte numérique de KAR — activée officiellement au lancement.", dir: "ltr" }
+  };
+  function setLang(l) {
+    var t = T[l];
+    document.getElementById('title').textContent = t.title;
+    document.getElementById('brand').textContent = t.brand;
+    document.getElementById('world').textContent = t.world;
+    document.getElementById('ser').textContent = t.ser;
+    document.getElementById('holder').textContent = t.holder;
+    document.getElementById('note').textContent = t.note;
+    document.documentElement.dir = t.dir;
+    ['ar','en','fr'].forEach(function(k){ document.getElementById('b-'+k).className = (k===l ? 'on' : ''); });
+  }
+</script>
+</body>
+</html>
