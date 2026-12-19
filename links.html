@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>فهيم آل لهياني — كل الروابط | KAR</title>
-<meta name="description" content="كل روابط فهيم آل لهياني (Fahim Allahyani) وKAR في صفحة واحدة: يوتيوب، فيسبوك، إنستغرام، تيك توك، كواي، حاسبة الحروف، واتساب الشركة.">
+<meta name="description" content="كل روابط فهيم آل لهياني (Fahim Allahyani) وKAR في صفحة واحدة بثماني لغات: يوتيوب، فيسبوك، إنستغرام، تيك توك، حاسبة الحروف، واتساب الشركة.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="فهيم آل لهياني — كل الروابط | KAR">
 <meta property="og:description" content="شاعر ومهندس وفنان — مؤسس KAR، كورنوال، كندا. كل المنصات في صفحة واحدة.">
@@ -12,6 +12,9 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #0d0d0f; color: #f5f0e1; font-family: "Segoe UI", Tahoma, Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 36px 18px 48px; }
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 520px; margin-bottom: 26px; }
+  .langs button { background: #17171b; color: #cfc7ae; border: 1px solid #555; border-radius: 20px; padding: 6px 14px; font-size: 14px; cursor: pointer; font-family: inherit; }
+  .langs button.active { border-color: #d4af37; color: #d4af37; font-weight: bold; }
   .name { color: #d4af37; font-size: 30px; font-weight: bold; text-align: center; }
   .latin { color: #cfc7ae; font-size: 15px; text-align: center; margin-top: 4px; letter-spacing: 1px; }
   .sub { color: #cfc7ae; font-size: 16px; text-align: center; margin-top: 8px; line-height: 1.7; }
@@ -26,49 +29,144 @@
 </style>
 </head>
 <body>
-  <div class="name">فهيم آل لهياني</div>
+  <div class="langs" id="langs"></div>
+
+  <div class="name" id="name">فهيم آل لهياني</div>
   <div class="latin">FAHIM ALLAHYANI</div>
-  <div class="sub">شاعر ومهندس وفنان — مؤسس KAR<br>كورنوال، أونتاريو، كندا</div>
+  <div class="sub" id="tagline">شاعر ومهندس وفنان — مؤسس KAR<br>كورنوال، أونتاريو، كندا</div>
   <div class="kar">K A R</div>
 
   <div class="links">
     <a class="btn gold" href="https://www.facebook.com/fahim.allahyani.5">
-      فيسبوك — الصفحة الشخصية
+      <span id="b-fb">فيسبوك — الصفحة الشخصية</span>
       <span class="small">Facebook — Fahim Allahyani</span>
     </a>
     <a class="btn" href="https://www.facebook.com/kar.fahim.allahyani">
-      صفحة KAR على فيسبوك
+      <span id="b-page">صفحة KAR على فيسبوك</span>
       <span class="small">KAR - Fahim Allahyani</span>
     </a>
     <a class="btn" href="https://www.facebook.com/groups/1080623805000267">
-      مجموعة KAR العالمية
-      <span class="small">انضم إلى مجتمع KAR على فيسبوك</span>
+      <span id="b-group">مجموعة KAR العالمية</span>
+      <span class="small" id="b-group-s">انضم إلى مجتمع KAR على فيسبوك</span>
     </a>
     <a class="btn" href="https://www.instagram.com/fahimallahyani">
-      إنستغرام
+      <span id="b-ig">إنستغرام</span>
       <span class="small">Instagram — @fahimallahyani</span>
     </a>
     <a class="btn" href="https://www.tiktok.com/@fahimallahyanio">
-      تيك توك
+      <span id="b-tt">تيك توك</span>
       <span class="small">TikTok — @fahimallahyanio</span>
     </a>
     <a class="btn" href="https://www.youtube.com/@fahimallahyani6340">
-      يوتيوب — قناة F M
+      <span id="b-yt">يوتيوب — قناة F M</span>
       <span class="small">YouTube — @fahimallahyani6340</span>
     </a>
     <a class="btn" href="https://allahyanifahim10-spec.github.io/-allahyanifahim10-spec.github.io-/">
-      حاسبة الحروف الثلاثية
-      <span class="small">احسب قيمة اسمك أو بيت شعرك — عربي / إنجليزي / فرنسي</span>
+      <span id="b-calc">حاسبة الحروف الثلاثية</span>
+      <span class="small" id="b-calc-s">احسب قيمة اسمك أو بيت شعرك — عربي / إنجليزي / فرنسي</span>
     </a>
     <a class="btn" href="https://wa.me/13435855150">
-      واتساب الشركة
+      <span id="b-wa">واتساب الشركة</span>
       <span class="small">KAR — ‎+1 (343) 585-5150</span>
     </a>
   </div>
 
   <footer>
-    © فهيم آل لهياني — KAR<br>
-    كبرياء أمجاد روائع التصميم
+    © <span id="f-name">فهيم آل لهياني</span> — KAR<br>
+    <span id="f-motto">كبرياء أمجاد روائع التصميم</span>
   </footer>
+
+<script>
+var T = {
+  ar: { dir: "rtl", name: "فهيم آل لهياني",
+    tagline: "شاعر ومهندس وفنان — مؤسس KAR<br>كورنوال، أونتاريو، كندا",
+    fb: "فيسبوك — الصفحة الشخصية", page: "صفحة KAR على فيسبوك",
+    group: "مجموعة KAR العالمية", groups: "انضم إلى مجتمع KAR على فيسبوك",
+    ig: "إنستغرام", tt: "تيك توك", yt: "يوتيوب — قناة F M",
+    calc: "حاسبة الحروف الثلاثية", calcs: "احسب قيمة اسمك أو بيت شعرك — عربي / إنجليزي / فرنسي",
+    wa: "واتساب الشركة", motto: "كبرياء أمجاد روائع التصميم" },
+  en: { dir: "ltr", name: "Fahim Allahyani",
+    tagline: "Poet, Engineer and Artist — Founder of KAR<br>Cornwall, Ontario, Canada",
+    fb: "Facebook — Personal Profile", page: "KAR Facebook Page",
+    group: "KAR Global Community", groups: "Join the KAR community on Facebook",
+    ig: "Instagram", tt: "TikTok", yt: "YouTube — F M Channel",
+    calc: "Trilingual Letter Calculator", calcs: "Calculate the value of your name or a line of poetry — Arabic / English / French",
+    wa: "Company WhatsApp", motto: "Pride, Glories, Masterpieces of Design" },
+  fr: { dir: "ltr", name: "Fahim Allahyani",
+    tagline: "Poète, ingénieur et artiste — Fondateur de KAR<br>Cornwall, Ontario, Canada",
+    fb: "Facebook — Profil personnel", page: "Page Facebook KAR",
+    group: "Communauté mondiale KAR", groups: "Rejoignez la communauté KAR sur Facebook",
+    ig: "Instagram", tt: "TikTok", yt: "YouTube — Chaîne F M",
+    calc: "Calculatrice des lettres trilingue", calcs: "Calculez la valeur de votre nom ou d'un vers de poésie — arabe / anglais / français",
+    wa: "WhatsApp de l'entreprise", motto: "Fierté, Gloires, Chefs-d'œuvre du design" },
+  es: { dir: "ltr", name: "Fahim Allahyani",
+    tagline: "Poeta, ingeniero y artista — Fundador de KAR<br>Cornwall, Ontario, Canadá",
+    fb: "Facebook — Perfil personal", page: "Página de Facebook de KAR",
+    group: "Comunidad Global KAR", groups: "Únete a la comunidad KAR en Facebook",
+    ig: "Instagram", tt: "TikTok", yt: "YouTube — Canal F M",
+    calc: "Calculadora de letras trilingüe", calcs: "Calcula el valor de tu nombre o de un verso — árabe / inglés / francés",
+    wa: "WhatsApp de la empresa", motto: "Orgullo, Glorias, Obras Maestras del Diseño" },
+  hi: { dir: "ltr", name: "फ़हीम अल्लाहयानी",
+    tagline: "कवि, इंजीनियर और कलाकार — KAR के संस्थापक<br>कॉर्नवाल, ओंटारियो, कनाडा",
+    fb: "Facebook — व्यक्तिगत प्रोफ़ाइल", page: "KAR Facebook पेज",
+    group: "KAR वैश्विक समुदाय", groups: "Facebook पर KAR समुदाय से जुड़ें",
+    ig: "Instagram", tt: "TikTok", yt: "YouTube — F M चैनल",
+    calc: "त्रिभाषी अक्षर कैलकुलेटर", calcs: "अपने नाम या कविता की पंक्ति का मान निकालें — अरबी / अंग्रेज़ी / फ़्रेंच",
+    wa: "कंपनी WhatsApp", motto: "गौरव, महिमा, डिज़ाइन की उत्कृष्ट कृतियाँ" },
+  ru: { dir: "ltr", name: "Фахим Аллахьяни",
+    tagline: "Поэт, инженер и художник — основатель KAR<br>Корнуолл, Онтарио, Канада",
+    fb: "Facebook — личный профиль", page: "Страница KAR в Facebook",
+    group: "Глобальное сообщество KAR", groups: "Присоединяйтесь к сообществу KAR в Facebook",
+    ig: "Instagram", tt: "TikTok", yt: "YouTube — канал F M",
+    calc: "Трёхъязычный калькулятор букв", calcs: "Рассчитайте значение имени или строки стиха — арабский / английский / французский",
+    wa: "WhatsApp компании", motto: "Гордость, Слава, Шедевры дизайна" },
+  tr: { dir: "ltr", name: "Fahim Allahyani",
+    tagline: "Şair, mühendis ve sanatçı — KAR'ın kurucusu<br>Cornwall, Ontario, Kanada",
+    fb: "Facebook — Kişisel Profil", page: "KAR Facebook Sayfası",
+    group: "KAR Küresel Topluluğu", groups: "Facebook'ta KAR topluluğuna katılın",
+    ig: "Instagram", tt: "TikTok", yt: "YouTube — F M Kanalı",
+    calc: "Üç Dilli Harf Hesaplayıcı", calcs: "İsminizin veya bir şiir dizesinin değerini hesaplayın — Arapça / İngilizce / Fransızca",
+    wa: "Şirket WhatsApp", motto: "Gurur, Zaferler, Tasarımın Şaheserleri" },
+  he: { dir: "rtl", name: "פהים אללהיאני",
+    tagline: "משורר, מהנדס ואמן — מייסד KAR<br>קורנוול, אונטריו, קנדה",
+    fb: "פייסבוק — פרופיל אישי", page: "דף הפייסבוק של KAR",
+    group: "קהילת KAR העולמית", groups: "הצטרפו לקהילת KAR בפייסבוק",
+    ig: "אינסטגרם", tt: "טיקטוק", yt: "יוטיוב — ערוץ F M",
+    calc: "מחשבון האותיות התלת־לשוני", calcs: "חשבו את ערך שמכם או שורת שירה — ערבית / אנגלית / צרפתית",
+    wa: "וואטסאפ החברה", motto: "גאווה, תהילה, יצירות מופת של עיצוב" }
+};
+var LABELS = { ar: "العربية", en: "English", fr: "Français", es: "Español", hi: "हिन्दी", ru: "Русский", tr: "Türkçe", he: "עברית" };
+var bar = document.getElementById("langs");
+Object.keys(T).forEach(function(code) {
+  var b = document.createElement("button");
+  b.textContent = LABELS[code];
+  b.id = "lang-" + code;
+  b.onclick = function() { setLang(code); };
+  bar.appendChild(b);
+});
+function setLang(code) {
+  var t = T[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = t.dir;
+  document.getElementById("name").textContent = t.name;
+  document.getElementById("tagline").innerHTML = t.tagline;
+  document.getElementById("b-fb").textContent = t.fb;
+  document.getElementById("b-page").textContent = t.page;
+  document.getElementById("b-group").textContent = t.group;
+  document.getElementById("b-group-s").textContent = t.groups;
+  document.getElementById("b-ig").textContent = t.ig;
+  document.getElementById("b-tt").textContent = t.tt;
+  document.getElementById("b-yt").textContent = t.yt;
+  document.getElementById("b-calc").textContent = t.calc;
+  document.getElementById("b-calc-s").textContent = t.calcs;
+  document.getElementById("b-wa").textContent = t.wa;
+  document.getElementById("f-name").textContent = t.name;
+  document.getElementById("f-motto").textContent = t.motto;
+  Object.keys(T).forEach(function(c) {
+    document.getElementById("lang-" + c).className = (c === code) ? "active" : "";
+  });
+}
+setLang("ar");
+</script>
 </body>
 </html>
